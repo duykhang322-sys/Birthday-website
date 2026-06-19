@@ -147,7 +147,7 @@ function ImageTab() {
     <div className="tab-content fade-in">
       <h2>KHOẢNH KHẮC ĐÁNG NHỚ 📸</h2>
       <div className="image-gallery-wrapper">
-        <div className="gallery-header">HAPPY INTERNATIONAL WOMEN'S DAY</div>
+        <div className="gallery-header">HAPPY BIRTHDAY MY LOVE</div>
         
         <div className="scrolling-row-container row-top">
           <div className="scrolling-row">
@@ -155,7 +155,7 @@ function ImageTab() {
               <img key={`top-${index}`} src={src} alt={`Anh ${index + 1}`} className="gallery-img" />
             ))}
           </div>
-          <div className="scroll-text text-top">HAPPY WOMEN'S DAY</div>
+          <div className="scroll-text text-top">HAPPY BIRTHDAY MY LOVE</div>
         </div>
 
         <div className="scrolling-row-container row-bottom">
@@ -164,38 +164,60 @@ function ImageTab() {
               <img key={`bottom-${index}`} src={src} alt={`Anh ${index + 1}`} className="gallery-img" />
             ))}
           </div>
-          <div className="scroll-text text-bottom">HAPPY WOMEN'S DAY</div>
+          <div className="scroll-text text-bottom">HAPPY BIRTHDAY MY LOVE</div>
         </div>
         
-        <div className="gallery-footer">INTERNATIONAL WOMEN'S DAY</div>
+        <div className="gallery-footer">HAPPY BIRTHDAY MY LOVE</div>
       </div>
     </div>
   );
 }
 
 // ==========================================
-// 4. COMPONENT: GIFT 
+// 4. COMPONENT: GIFT (Quà tặng bí mật)
 // ==========================================
 function GiftTab() {
+  const [showVideo, setShowVideo] = useState(false);
+
   const triggerConfetti = () => {
     confetti({
       particleCount: 200,
       spread: 100,
       origin: { y: 0.6 },
-      colors: ['#ff4d6d', '#ffb3c1', '#ffe5ec', '#ffffff']
+      colors: ['#ff6b6b', '#4ecdc4', '#f8b500', '#61dafb']
     });
+
+    setShowVideo(true);
   };
 
   return (
-    <div className="tab-content fade-in text-center">
+    <div className="tab-content fade-in text-center gift-tab-background">
       <h2>Tadaaaa! 🎁</h2>
       <p>Một món quà tinh thần đặc biệt nhất.</p>
+
       <button className="gift-button" onClick={triggerConfetti}>
         Mở Quà Ngay!
       </button>
+
+      {showVideo && (
+        <div className="video-modal">
+          <button
+            className="close-btn"
+            onClick={() => setShowVideo(false)}
+          >
+            ✖
+          </button>
+
+          <video width="800" controls autoPlay>
+            <source src="/videos/gift.mp4" type="video/mp4" />
+            Trình duyệt không hỗ trợ video.
+          </video>
+        </div>
+      )}
     </div>
   );
 }
+
 
 // ==========================================
 // COMPONENT CHÍNH: QUẢN LÝ APP (Gắn thẻ Audio ở đây)
@@ -230,6 +252,12 @@ export default function BirthdayApp() {
       artist: "HIEUTHUHAI",
       src: process.env.PUBLIC_URL + "/song3.mp3",
       cover: process.env.PUBLIC_URL + "/cover3.jpg" 
+    },
+    {
+      title: "Ordinary",
+      artist: "White Man",
+      src: process.env.PUBLIC_URL + "/song4.mp3",
+      cover: process.env.PUBLIC_URL + "/cover4.jpg"
     }
   ];
 

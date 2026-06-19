@@ -1,6 +1,16 @@
 /* =========================================
-   PHẦN 1: GIAO DIỆN CHUNG & TÔNG HỒNG
+   THẦN CHÚ CHỐNG TRÀN MÀN HÌNH (GẮN LÊN ĐẦU FILE)
 ========================================= */
+* {
+  box-sizing: border-box; /* Ép tất cả padding và border phải chui vào bên trong width, không được phình ra ngoài */
+  max-width: 100%; /* Đảm bảo không có phần tử con nào to hơn thằng cha của nó */
+}
+
+/* Ghi đè lại class scrolling-row của Gallery để nó không bị ảnh hưởng bởi max-width: 100% ở trên */
+.scrolling-row { 
+  max-width: none; 
+}
+
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
@@ -9,7 +19,32 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh; /* Cực kỳ quan trọng: Luôn đẩy nội dung ra giữa màn hình */
+  min-height: 100vh;
+  overflow-x: hidden; /* CỰC KỲ QUAN TRỌNG: Cắt bỏ tuyệt đối mọi thứ thò ra 2 bên mép màn hình điện thoại */
+}
+/* =========================================
+   PHẦN 1: GIAO DIỆN CHUNG & TÔNG HỒNG
+========================================= */
+* {
+  box-sizing: border-box; 
+  /* Tui đã gỡ bỏ max-width ở đây để nó không bóp méo khung nữa */
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+  color: #590d22;
+  margin: 0;
+  overflow-x: hidden; /* Vẫn giữ lệnh chống tràn màn hình ngang */
+}
+
+/* BÍ KÍP ĐÂY RỒI: Ép thẻ vô hình của React phải căng đều ra giữa */
+#root {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .container {
@@ -20,16 +55,21 @@ body {
   box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
   border: 6px solid #ffffff;
   
-  /* CĂN CHỈNH KÍCH THƯỚC: Chuẩn 2/5 màn hình (40vw) */
-  width: 45vw; /* Tui nới ra 45% một chút để nhìn nó thoáng hơn */
-  min-width: 850px; /* Đảm bảo nếu màn hình nhỏ lại thì nó không bị bẹp dúm */
+  width: 90vw; /* Rộng 90% màn hình */
+  max-width: 1000px; /* Nhưng tối đa chỉ tới 1000px để không bị bè ra trên PC */
+  margin: 0 auto; /* Câu lệnh vàng để cân đều hai lề trái phải */
   min-height: 600px;
   
   display: flex;
   flex-direction: column;
+  align-items: center; /* Kéo toàn bộ nội dung rớt vào trục chính giữa */
   justify-content: center;
 }
-
+/* Đảm bảo Menu và Vùng nội dung trong màn hình Dashboard bung hết cỡ để không bị lấn trái */
+.dashboard .menu-grid, 
+.dashboard .content-area {
+  width: 100%;
+}
 /* =========================================
    PHẦN 2: MÀN HÌNH KHÓA (HÌNH TRÁI - SỐ PHẢI)
 ========================================= */
@@ -206,3 +246,153 @@ body {
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 .fade-in { animation: fadeIn 0.4s ease-in-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+/* =========================================
+   PHẦN 8: RESPONSIVE (TỐI ƯU TOÀN DIỆN MOBILE)
+========================================= */
+
+@media (max-width: 900px) {
+  .container {
+    padding: 30px 15px;
+    width: 95%;
+    min-width: unset; 
+    min-height: 80vh; /* Kéo dài khung cho đỡ trống */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Căn giữa nội dung chính */
+  }
+
+  /* 1. Màn hình khóa: Hình trên - Số dưới, thẳng hàng */
+  .login-screen-split {
+    flex-direction: column; 
+    gap: 25px;
+    width: 100%;
+    align-items: center;
+  }
+
+  .login-photo-vertical-frame {
+    width: 200px; 
+    height: 350px;
+  }
+
+  .login-controls-section {
+    width: 100%;
+    align-items: center; /* Quan trọng: Căn giữa Numpad */
+    flex: unset;
+  }
+
+  .login-controls-section h2 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .numpad {
+    gap: 15px;
+    margin: 0 auto; /* Đảm bảo Numpad nằm giữa */
+  }
+
+  .num-btn {
+    width: 65px; 
+    height: 65px;
+    font-size: 24px;
+  }
+
+  /* 2. Menu Dashboard */
+  .menu-grid {
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px;
+    width: 100%;
+  }
+
+  .menu-grid button {
+    padding: 15px 5px;
+    font-size: 14px;
+  }
+
+  /* 3. Khu vực nội dung (Content Area) cho tất cả các Tab */
+  .content-area {
+    width: 100%;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Căn giữa mọi thứ trong các Tab */
+  }
+
+  /* Music Player trên điện thoại */
+  .player-cover {
+    width: 220px;
+    height: 220px;
+    margin-bottom: 15px;
+  }
+
+  .player-controls {
+    width: 100%;
+    align-items: center;
+  }
+
+  .time-info {
+    width: 100%;
+    max-width: 260px;
+    gap: 10px;
+  }
+
+  /* Thư tay (Letter) */
+  .letter-paper {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .typewriter-text {
+    font-size: 15px;
+    text-align: justify; /* Căn đều chữ cho đẹp */
+  }
+
+  /* Album ảnh (Image) */
+  .image-gallery-wrapper {
+    width: 100%;
+  }
+
+  .gallery-img {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Khi màn hình siêu nhỏ (Dưới 480px) */
+@media (max-width: 480px) {
+  .login-photo-vertical-frame {
+    width: 180px;
+    height: 300px;
+  }
+  
+  .num-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+  }
+
+  .container h1 {
+    font-size: 20px;
+  }
+}
+.video-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 24px;
+  cursor: pointer;
+}
